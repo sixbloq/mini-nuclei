@@ -1,0 +1,14 @@
+id: http-methods
+info:
+  name: Método HTTP TRACE habilitado
+  severity: low
+  description: El servidor anuncia TRACE, que puede facilitar ataques XST.
+  tags: [misconfig, http]
+requests:
+  - method: OPTIONS
+    paths:
+      - /
+    matchers:
+      - type: header
+        header: allow
+        words: ["TRACE"]

@@ -1,0 +1,37 @@
+id: security-headers
+info:
+  name: Faltan cabeceras de seguridad
+  severity: medium
+  description: La respuesta no incluye HSTS, CSP o X-Frame-Options.
+  tags: [headers, hardening]
+requests:
+  - method: GET
+    paths:
+      - /
+    matchers:
+      - type: status
+        status: [200]
+      - type: header
+        header: strict-transport-security
+        negative: true
+    matchers_condition: and
+  - method: GET
+    paths:
+      - /
+    matchers:
+      - type: status
+        status: [200]
+      - type: header
+        header: content-security-policy
+        negative: true
+    matchers_condition: and
+  - method: GET
+    paths:
+      - /
+    matchers:
+      - type: status
+        status: [200]
+      - type: header
+        header: x-frame-options
+        negative: true
+    matchers_condition: and

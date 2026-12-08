@@ -1,0 +1,19 @@
+id: phpinfo
+info:
+  name: phpinfo() expuesto
+  severity: medium
+  description: Una página phpinfo revela configuración y rutas del servidor.
+  tags: [exposure, php, debug]
+requests:
+  - method: GET
+    paths:
+      - /phpinfo.php
+      - /info.php
+      - /test.php
+    matchers:
+      - type: status
+        status: [200]
+      - type: word
+        words: ["PHP Version", "phpinfo()"]
+        condition: or
+    matchers_condition: and

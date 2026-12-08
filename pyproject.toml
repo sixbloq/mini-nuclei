@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mininuclei"
+version = "0.1.0"
+description = "Mini-Nuclei: escáner web basado en plantillas YAML al estilo Nuclei."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Mini-Nuclei contributors" }]
+keywords = ["web-scanner", "security", "templates", "nuclei", "pentesting"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Security",
+]
+dependencies = ["PyYAML>=6.0"]
+
+[project.scripts]
+mininuclei = "mininuclei.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["mininuclei*"]
+
+[tool.setuptools.package-data]
+mininuclei = ["templates/*.yaml"]

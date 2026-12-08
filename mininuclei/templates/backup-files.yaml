@@ -1,0 +1,18 @@
+id: backup-files
+info:
+  name: Copia de seguridad de código accesible
+  severity: high
+  description: Un archivo .bak con código fuente responde con contenido PHP.
+  tags: [exposure, backup]
+requests:
+  - method: GET
+    paths:
+      - /index.php.bak
+      - /config.php.bak
+      - /wp-config.php.bak
+    matchers:
+      - type: status
+        status: [200]
+      - type: word
+        words: ["<?php"]
+    matchers_condition: and

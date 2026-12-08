@@ -1,0 +1,18 @@
+id: server-status
+info:
+  name: server-status de Apache expuesto
+  severity: medium
+  description: El endpoint mod_status de Apache muestra peticiones y clientes en tiempo real.
+  tags: [exposure, apache, debug]
+requests:
+  - method: GET
+    paths:
+      - /server-status
+      - /server-status?auto
+    matchers:
+      - type: status
+        status: [200]
+      - type: word
+        words: ["Apache Server Status", "Server Version", "Total accesses"]
+        condition: or
+    matchers_condition: and

@@ -1,0 +1,16 @@
+id: robots-txt
+info:
+  name: robots.txt con rutas ocultas
+  severity: info
+  description: robots.txt revela rutas que el administrador prefiere no indexar.
+  tags: [disclosure, recon]
+requests:
+  - method: GET
+    paths:
+      - /robots.txt
+    matchers:
+      - type: status
+        status: [200]
+      - type: word
+        words: ["Disallow:"]
+    matchers_condition: and

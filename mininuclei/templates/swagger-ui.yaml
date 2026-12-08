@@ -1,0 +1,19 @@
+id: swagger-ui
+info:
+  name: Documentación Swagger/OpenAPI expuesta
+  severity: low
+  description: La documentación de la API está publicada sin restricciones.
+  tags: [exposure, api, recon]
+requests:
+  - method: GET
+    paths:
+      - /swagger-ui.html
+      - /swagger/index.html
+      - /openapi.json
+    matchers:
+      - type: status
+        status: [200]
+      - type: word
+        words: ["swagger", "openapi", "Swagger UI"]
+        condition: or
+    matchers_condition: and

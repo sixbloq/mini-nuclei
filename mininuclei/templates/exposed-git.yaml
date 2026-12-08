@@ -1,0 +1,18 @@
+id: exposed-git
+info:
+  name: Repositorio .git expuesto
+  severity: high
+  description: El servidor publica metadatos del repositorio git (posible fuga de código y secretos).
+  tags: [exposure, git, config]
+requests:
+  - method: GET
+    paths:
+      - /.git/config
+      - /.git/HEAD
+    matchers:
+      - type: status
+        status: [200]
+      - type: word
+        words: ["[core]", "ref: refs/"]
+        condition: or
+    matchers_condition: and

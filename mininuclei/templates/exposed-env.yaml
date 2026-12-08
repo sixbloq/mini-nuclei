@@ -1,0 +1,19 @@
+id: exposed-env
+info:
+  name: Archivo .env expuesto
+  severity: high
+  description: El servidor sirve un archivo .env con variables de entorno sensibles.
+  tags: [exposure, config, secrets]
+requests:
+  - method: GET
+    paths:
+      - /.env
+      - /.env.bak
+      - /.env.local
+    matchers:
+      - type: status
+        status: [200]
+      - type: regex
+        regex:
+          - "(?m)^[A-Z][A-Z0-9_]+="
+    matchers_condition: and

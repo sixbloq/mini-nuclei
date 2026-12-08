@@ -1,0 +1,19 @@
+id: directory-listing
+info:
+  name: Listado de directorios habilitado
+  severity: medium
+  description: Un directorio expone su contenido en un listado automático.
+  tags: [misconfig, exposure]
+requests:
+  - method: GET
+    paths:
+      - /uploads/
+      - /backup/
+      - /files/
+    matchers:
+      - type: status
+        status: [200]
+      - type: word
+        words: ["Index of /", "Directory listing for"]
+        condition: or
+    matchers_condition: and
